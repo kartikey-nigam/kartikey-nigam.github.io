@@ -33,7 +33,7 @@ document.querySelectorAll('.filters button').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filters button').forEach((b) => b.classList.toggle('active', b === btn));
     const f = btn.dataset.f;
-    document.querySelectorAll('.card').forEach((c) => {
+    document.querySelectorAll('#work .card').forEach((c) => {
       c.classList.toggle('hide', f !== 'all' && !c.dataset.tags.split(' ').includes(f));
     });
   });
