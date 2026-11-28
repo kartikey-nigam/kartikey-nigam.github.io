@@ -12,14 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script>
     (function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
   </script>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
-
   <header class="nav-wrap">
     <nav class="nav">
       <a href="#top" class="brand"><img src="photo.jpg" alt=""><span>Kartikey Nigam</span></a>
@@ -46,7 +44,7 @@
     <section class="hero">
       <div class="hero-text">
         <span class="status"><span class="live"></span>Open to senior backend &amp; platform roles</span>
-        <h1>Kartikey Nigam</h1>
+        <h1><span class="line"><span>Kartikey</span></span><span class="line"><span><em>Nigam</em></span></span></h1>
         <p class="role">Senior Software Engineer · <em>Oracle</em></p>
         <p class="lede">I build and harden the backend of a multi-region database backup and recovery service on
           Oracle Cloud, in Java, Spring Boot and Python. I make distributed systems <em>boring in production</em>.</p>
@@ -61,11 +59,23 @@
         </dl>
       </div>
       <figure class="hero-photo">
-        <div class="ring"><img src="photo.jpg" alt="Kartikey Nigam"></div>
+        <div class="ring"><img src="photo.jpg" alt="Kartikey Nigam"><svg class="ring-draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.3" pathLength="1"/></svg></div>
         <figcaption>
           <span class="tag">Now</span>
           Autonomous Recovery Service · OCI
         </figcaption>
+        <div class="trace" role="img" aria-label="Illustration of a request trace: six spans, the replica sync span is the slowest">
+          <div class="trace-head"><span>trace</span><span>GET /kartikey · 400ms</span></div>
+          <ul class="spans">
+            <li style="--s:0;--e:100" data-ms="400ms"><span>request</span><i></i></li>
+            <li style="--s:2;--e:12" data-ms="40ms"><span>auth</span><i></i></li>
+            <li style="--s:12;--e:40" data-ms="112ms"><span>schedule</span><i></i></li>
+            <li style="--s:18;--e:44" data-ms="104ms"><span>db.write</span><i></i></li>
+            <li class="slow" style="--s:44;--e:94" data-ms="200ms"><span>replica.sync</span><i></i></li>
+            <li style="--s:94;--e:100" data-ms="24ms"><span>respond</span><i></i></li>
+          </ul>
+          <div class="ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400ms</span></div>
+        </div>
       </figure>
     </section>
 
@@ -82,7 +92,7 @@
 
     <!-- 01 ABOUT -->
     <section id="about" class="section reveal">
-      <header class="sec-head"><span class="num">01</span><h2>About</h2></header>
+      <header class="sec-head"><span class="num">01<i class="bar"></i></span><h2>About</h2></header>
       <div class="sec-body">
         <p class="big">Four years at Oracle across <strong>healthcare</strong> and <strong>cloud data-protection</strong> platforms.
           I care about correctness under concurrency, fast feedback loops, and tooling that makes a whole team quicker.
@@ -97,17 +107,19 @@
     </section>
 
     <section class="section reveal" aria-label="Writing">
-      <header class="sec-head"><span class="num">✎</span><h2>Writing</h2></header>
+      <header class="sec-head"><span class="num">✎<i class="bar"></i></span><h2>Writing</h2></header>
       <div class="sec-body">
         <div class="grid">
           <a class="card" href="https://medium.com/@nigamkartikey0212/your-ai-agent-just-ordered-twice-d37898466146" target="_blank" rel="noopener">
             <div class="meta"><span>Medium · Article</span><span>Nov 2026 · 4 min</span></div>
+            <p class="incident">Resolved · double write on retry</p>
             <h3>Your AI Agent Just Ordered Twice ↗</h3>
             <p>Why agents create duplicate orders when a tool call times out, and the one-line idempotency-key fix, with a checklist for agent builders and API owners.</p>
             <ul class="tags"><li>AI agents</li><li>Idempotency</li><li>Python</li></ul>
           </a>
           <a class="card" href="https://medium.com/@nigamkartikey0212/the-resource-that-wouldnt-stay-deleted-f94ac89847a0" target="_blank" rel="noopener">
             <div class="meta"><span>Medium · Article</span><span>Nov 2026 · 6 min</span></div>
+            <p class="incident">Resolved · 3 races, 1 lost update</p>
             <h3>The Resource That Wouldn’t Stay Deleted ↗</h3>
             <p>Three race conditions I keep finding in cloud control planes (lost updates, retries that hide conflicts, and pollers that lose to the garbage collector) and the patterns that fix them.</p>
             <ul class="tags"><li>Distributed systems</li><li>Concurrency</li><li>Java</li></ul>
@@ -118,7 +130,7 @@
 
     <!-- 02 WORK -->
     <section id="work" class="section reveal">
-      <header class="sec-head"><span class="num">02</span><h2>Selected work</h2></header>
+      <header class="sec-head"><span class="num">02<i class="bar"></i></span><h2>Selected work</h2></header>
       <div class="sec-body">
         <div class="filters" role="tablist">
           <button class="active" data-f="all">All</button>
@@ -177,7 +189,7 @@
 
     <!-- 03 EXPERIENCE -->
     <section id="experience" class="section reveal">
-      <header class="sec-head"><span class="num">03</span><h2>Experience</h2></header>
+      <header class="sec-head"><span class="num">03<i class="bar"></i></span><h2>Experience</h2></header>
       <div class="sec-body">
         <ol class="timeline">
           <li>
@@ -211,7 +223,7 @@
 
     <!-- 04 TESTIMONIALS -->
     <section id="testimonials" class="section reveal">
-      <header class="sec-head"><span class="num">04</span><h2>Testimonials</h2></header>
+      <header class="sec-head"><span class="num">04<i class="bar"></i></span><h2>Testimonials</h2></header>
       <div class="sec-body">
         <div class="quotes">
           <figure class="t-card">
@@ -248,7 +260,7 @@
 
     <!-- 05 SKILLS -->
     <section id="skills" class="section reveal">
-      <header class="sec-head"><span class="num">05</span><h2>Skills</h2></header>
+      <header class="sec-head"><span class="num">05<i class="bar"></i></span><h2>Skills</h2></header>
       <div class="sec-body">
         <div class="skills">
           <div><h5>Languages</h5><ul><li>Java 8–25</li><li>Python</li><li>SQL</li><li>JavaScript / Node.js</li><li>Bash</li></ul></div>
@@ -266,7 +278,7 @@
 
     <!-- 06 CONTACT -->
     <section id="contact" class="section contact reveal">
-      <header class="sec-head"><span class="num">06</span><h2>Contact</h2></header>
+      <header class="sec-head"><span class="num">06<i class="bar"></i></span><h2>Contact</h2></header>
       <div class="sec-body">
         <p class="display">Let’s build something <em>that stays up.</em></p>
         <a class="mail" href="mailto:nigamkartikey0212@gmail.com">nigamkartikey0212@gmail.com ↗</a>
@@ -274,6 +286,7 @@
           <li><a href="https://www.linkedin.com/in/kartikey-nigam12" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/Kartikey0212" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://medium.com/@nigamkartikey0212" target="_blank" rel="noopener">Medium</a></li>
+          <li><a href="https://x.com/kartikeynigamx" target="_blank" rel="noopener">X</a></li>
         </ul>
       </div>
     </section>
@@ -281,9 +294,10 @@
 
   <footer class="foot">
     <span>© <span id="yr"></span> Kartikey Nigam</span>
+    <span class="ok"><i></i>All systems operational</span>
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
